@@ -1,0 +1,20 @@
+{
+ "id": "daoqub/welna-qie-infer50",
+ "title": "Welna QIE infer50",
+ "code_file": "infer50.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "daoqub/welna-precomp"
+ ],
+ "kernel_sources": [],
+ "competition_sources": [],
+ "model_sources": [
+  "qwen-lm/qwen-image-edit/transformers/qwen-image-edit-2511/1"
+ ],
+ "machine_shape": "NvidiaTeslaT4"
+}
