@@ -26,7 +26,9 @@ URL = "http://127.0.0.1:8188"
 WORK_W, WORK_H = 1504, 1008
 STEPS = 4
 SEED = 23
-LORA_FILES = ("welnapro_dark54.safetensors",)
+# Каждый чекпойнт обучения отдельным прогоном: без сетки «шаги x кадры» не выбрать, какой шаг лучший.
+LORA_FILES = tuple(os.environ.get("LORA_FILES", "welnapro_dark54.safetensors").split(","))
+LORA_TAG = os.environ.get("LORA_TAG", "")
 
 MODELS = [
     (f"{HF}/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_K_M.gguf",
@@ -192,7 +194,7 @@ def run_one(src):
     dst = OUT / f"{src.stem}__qie2511.png"
     dst.write_bytes(produced.read_bytes())
     arr = np.asarray(Image.open(dst))
-    return {"source": src.name, "output": dst.name, "size": list(Image.open(dst).size),
+    return {"source": src.name, "output": dst.name, "lora": LORA_TAG or LORA_FILES[0], "size": list(Image.open(dst).size),
             "mean": float(arr.mean()), "seconds": round(time.time() - t, 1)}
 
 
