@@ -53,6 +53,7 @@
 | `curl: (3) URL rejected: Malformed input` × 8 ретраев, 2 ч впустую | URL модели пришёл пустым из переменной окружения | URL вписывать константой в код, не в env |
 | `rc 137` на загрузке шардов | OOM оперативной памяти, не VRAM | см. 2.2 |
 | `ModuleNotFoundError: oyaml` / scipy при pip | Python 3.13 в образе Kaggle | micromamba pytnon 3.11 + torch 2.11 + requirements.txt ai-toolkit |
+| все 50 кадров падают `torch.OutOfMemoryError` в KSampler, занято 14,39 из 14,56 ГБ | запуск ComfyUI с `--gpu-only`: слои не выгружаются в RAM, модель + 2 LoRA не влезают в T4 | не ставить `--gpu-only`; дать ComfyUI самому выгружать слои (или `--lowvram`, или 1216×816) |
 | `403 Forbidden` на `CreateDatasetVersion` | у токена Kaggle нет права на новую версию | создавать новый датасет (`dataset_create_new`), а не версию |
 | `No space left on device` при заливке датасета | пакет пишет временный zip в `/tmp` (512 МБ tmpfs) | `TMPDIR=/workspace/bigtmp` |
 | `dir_mode='skip'` → датасет пустой | папки пропускаются | только `dir_mode='zip'` |
